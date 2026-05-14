@@ -1,0 +1,88 @@
+# 厂区固定路线无人物流车智驾系统 - 配置参数
+
+## 定位模块参数
+localization:
+  ndt_resolution: 1.0  # NDT体素大小 (m)
+  ndt_step_size: 0.1  # NDT迭代步长
+  ndt_epsilon: 0.01  # NDT收敛阈值
+  localization_frequency: 10.0  # 定位频率 (Hz)
+  initial_pose_x: 0.0  # 初始位置x (m)
+  initial_pose_y: 0.0  # 初始位置y (m)
+  initial_pose_yaw: 0.0  # 初始航向角 (rad)
+  map_path: "/path/to/pointcloud_map.pcd"  # 点云地图路径
+
+## 规划控制模块参数
+planning_control:
+  target_velocity: 2.0  # 目标速度 (m/s)
+  lookahead_distance: 5.0  # Pure Pursuit前视距离 (m)
+  min_lookahead: 2.0  # 最小前视距离 (m)
+  max_lookahead: 10.0  # 最大前视距离 (m)
+  wheelbase: 2.5  # 轴距 (m)
+  max_steering_angle: 0.52  # 最大转角 (rad, ~30°)
+  control_frequency: 50.0  # 控制频率 (Hz)
+  waypoints_file: "/path/to/waypoints.csv"  # 路径点文件
+
+## 避障模块参数
+obstacle_avoidance:
+  danger_zone_length: 10.0  # 危险区长度 (m)
+  danger_zone_width: 3.0  # 危险区宽度 (m)
+  stop_distance: 5.0  # 停车距离 (m)
+  slow_down_distance: 15.0  # 减速距离 (m)
+  slow_down_velocity: 1.0  # 减速目标速度 (m/s)
+  radar_timeout: 0.5  # 雷达数据超时 (s)
+
+## 安全管理模块参数
+safety_manager:
+  localization_timeout: 1.0  # 定位超时 (s)
+  sensor_timeout: 2.0  # 传感器超时 (s)
+  control_timeout: 0.5  # 控制超时 (s)
+
+## TF坐标系外参
+tf_static:
+  # LiDAR相对base_link
+  lidar_to_base:
+    translation: [0.0, 0.0, 1.8]  # x, y, z (m)
+    rotation: [0.0, 0.0, 0.0, 1.0]  # qx, qy, qz, qw
+  
+  # IMU相对base_link
+  imu_to_base:
+    translation: [0.0, 0.0, 0.5]
+    rotation: [0.0, 0.0, 0.0, 1.0]
+  
+  # 前向毫米波雷达相对base_link
+  radar_front_to_base:
+    translation: [2.5, 0.0, 0.5]  # 车头前方2.5m
+    rotation: [0.0, 0.0, 0.0, 1.0]
+
+## 传感器参数
+sensors:
+  lidar:
+    topic: "/lidar/points"
+    frame_id: "lidar_link"
+    frequency: 10  # Hz
+  
+  imu:
+    topic: "/imu/data"
+    frame_id: "imu_link"
+    frequency: 100  # Hz
+  
+  wheel_odom:
+    topic: "/odom/wheel"
+    frame_id: "odom"
+  child_frame_id: "base_link"
+    frequency: 50  # Hz
+  
+  radar_front:
+    topic: "/radar/front/objects"
+    frame_id: "radar_front_link"
+    frequency: 20  # Hz
+
+## 车辆参数
+vehicle:
+  wheelbase: 2.5  # 轴距 (m)
+  track_width: 1.8  # 轮距 (m)
+  max_speed: 5.0  # 最大速度 (m/s)
+  max_acceleration: 1.0  # 最大加速度 (m/s²)
+  max_deceleration: 2.0  # 最大减速度 (m/s²)
+  max_steering_angle: 0.52  # 最大转角 (rad)
+  max_steering_rate: 0.5  # 最大转角变化率 (rad/s)
